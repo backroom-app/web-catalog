@@ -282,7 +282,8 @@ function strip(o) { const c = Object.assign({}, o); META.forEach(function (k) { 
 return Object.assign(strip(web), strip(wikipedia), {
     id: 'web-catalog',
     name: 'Web Catalog',
-    version: '3.1.0',
+    version: '3.2.0',
     type: 'WEB',
+    hosts: ['music.apple.com', 'amp-api.music.apple.com', 'www.wikidata.org', 'en.wikipedia.org'],
     description: 'Apple Music catalog pages and API: search, playlists, artist pages and animated covers; Wikipedia summaries for artists and albums.',
 });
