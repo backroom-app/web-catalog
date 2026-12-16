@@ -10,12 +10,14 @@ globalThis.fetch = async (url) => {
   }
   return { ok: false, text: async () => '' };
 };
-const mod = new Function('AsyncStorage', fs.readFileSync(new URL('./modules/web.js', import.meta.url), 'utf8'))(new Map());
+const mod = new Function('AsyncStorage', fs.readFileSync(new URL('./modules/wikipedia.js', import.meta.url), 'utf8'))(new Map());
 
 function reset() { answers.clear(); asked.length = 0; }
 const item = (claims, title) => ({ claims, sitelinks: title ? { enwiki: { title } } : {} });
 const claim = (id) => ({ mainsnak: { datavalue: { value: { id } } } });
 
+assert.equal(mod.id, 'wikipedia', 'the app knows this module by its id');
+assert.deepEqual(mod.hosts, ['www.wikidata.org', 'en.wikipedia.org'], 'it talks only to Wikidata and Wikipedia');
 assert.equal(typeof mod.getDescription, 'function', 'the module offers getDescription, so the app lists it as a description source');
 
 reset();
