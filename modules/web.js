@@ -285,5 +285,5 @@ return Object.assign(strip(web), strip(wikipedia), {
     version: '3.2.0',
     type: 'WEB',
     hosts: ['music.apple.com', 'amp-api.music.apple.com', 'www.wikidata.org', 'en.wikipedia.org'],
-    description: 'Apple Music catalog pages and API: search, playlists, artist pages and animated covers; Wikipedia summaries for artists and albums.',
+    description: 'Sources from Apple Music\'s public pages and API and from Wikipedia: catalog search, playlists, artist pages, animated covers and Wikipedia summaries.',
 });
